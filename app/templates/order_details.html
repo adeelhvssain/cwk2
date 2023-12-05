@@ -1,0 +1,21 @@
+<!-- In your order_details.html file -->
+<h2>Order Details</h2>
+
+<table class="table table-xl table-hover table-dark">
+    <thead>
+        <tr>
+            <th>Order Detail ID</th>
+            <th>Product ID</th>
+            <th>Quantity</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order_detail in order_details %}
+            <tr>
+                <td>{{ order_detail.id }}</td>
+                <td>{{ order_detail.product_id }}</td>
+                <td>{{ order_detail.quantity }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>

@@ -1,0 +1,132 @@
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+      <!-- Bootstrap CSS -->
+      <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+
+      <!-- my links -->
+      <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+      <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js" integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut" crossorigin="anonymous"></script>
+      <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js" integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k" crossorigin="anonymous"></script>
+      
+      <style>
+      ul#menu li {
+          display:inline;
+      }
+      p, h1, h2, h3, h4, h5, h6 {
+        text-align: center;
+      }
+
+      body {
+            /* Set the background image */
+            background-image: url("{{ url_for('static', filename='images/bg1.png') }}");
+            
+            /* Specify background properties */
+            background-size: cover; /* Cover the entire viewport */
+            background-position: center; /* Center the image */
+            background-repeat: no-repeat; /* Do not repeat the image */
+            background-attachment: fixed; /* Fixed background */
+
+            /* Set text color to white */
+            /* color: #ffffff; */
+        }
+      </style>
+
+      {% if title %}
+          <title>{{ title }}</title>
+          {% else %}
+          <title>GameZone</title>
+      {% endif %}
+
+      <!-- Required meta tags -->
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    </head>
+    <body>
+      <nav class="navbar navbar-expand-sm navbar-dark" style="background-color: #36454f";>
+        <a class="navbar-brand" href="#">GameZone</a>
+        
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+   
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav mr-auto">
+            <li class="nav-item"><a class="nav-link" href="/">Home <span class="sr-only">(current)</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="/customer_orders">Your Orders</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">What's Hot</a></li>             
+          </ul>
+
+
+      <!-- Logout button -->
+      {% if logged %}
+        {% if home %}
+        {% if form %}
+          <form class="form-inline my-2 my-lg-0" action="" method="post" role="form" name="search">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            {{ form.csrf }}
+            <div class="form-group">
+                <label for="terms" class="sr-only">Search</label>
+                <input type="text" class="form-control" id="terms" name="terms" placeholder="Search">
+                {% for error in form.terms.errors %}
+                    <div class="alert alert-danger" role="alert">
+                        [{{ error }}]
+                    </div>
+                {% endfor %}
+            </div>
+        </form>
+      
+          {% endif %}
+          {% endif %}
+        <a href="/logout">
+          <button type="submit" name="basket_button" class="btn btn-danger ml-2">Logout</button>
+        </a>
+        <form method="post" action="{{ url_for('index') }}">
+          {{ form.hidden_tag() }}  <!-- Include this line to add the CSRF token -->
+          <button type="submit" name="basket_button" class="btn btn-secondary mr-2">Basket</button>
+        </form>
+
+      {% else %}
+        <a href="/login">
+          <button class="btn btn-danger ml-2">Go to Login Page</button>
+        </a>
+		{% endif %}
+    
+        </div>
+      </nav>
+      
+      <div class="container-fluid">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-info">
+                  {{ message }}
+            </div>
+            {% endfor %}
+
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+        <style>
+          .footer {
+            background-color: #36454f;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+          }
+        </style>
+        </style>
+        <div class="footer">
+          This website is for educational purposes ONLY.
+        </div>
+        </div>
+      <script src="x" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+      <script src="x" integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut" crossorigin="anonymous"></script>
+      <script src="x" integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k" crossorigin="anonymous"></script>
+    </body>
+  </html>
+</DOCTYPE>
