@@ -7,7 +7,7 @@
 </style>
 <head>
 	<!-- <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}"> -->
-	<link rel="icon" href="{{ url_for('static', filename='images/GZ.png') }}" type="image/x-icon">
+	<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 </head>
 <body class="bg-light">
 
@@ -44,6 +44,8 @@
 						</div>
 						<div class="card-footer">
 							<small class="text-muted"><a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-block btn-warning">Buy</a></small>
+							<br>
+							<a class="vote" id="{{ product.id }}"><button class="btn btn-block btn-dark">Like {{ product.likes }}</button></a>
 						</div>
 						</div>
 					{% if loop.index % 3 == 0 %}
@@ -65,7 +67,10 @@
 							<p class="card-text">{{ product.description[:100] ~ '...' }}</p>
 						  </div>
 						  <div class="card-footer">
-							<small class="text-muted"><a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-block btn-warning">Buy</a></small>
+							<small class="text-muted"><a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-block btn-warning">Buy</a>
+								<br>
+								<a class="vote" id="{{ product.id }}"><button class="btn btn-block btn-dark">Like {{ product.likes }}</button></a>
+							</small>
 						  </div>
 						</div>
 						{% if loop.index % 3 == 0 or loop.last %}

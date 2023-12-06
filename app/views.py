@@ -299,15 +299,47 @@ def remove_item(customer_id,product_id):
     return redirect(url_for('basket', customer_id=customer_id))
 
 
+@app.route('/whats_hot', methods=['GET', 'POST'])
+def whats_hot():
+    home = False
+    form = SearchForm()
+    logged = is_logged()
+    try:
+        products = models.Product.query.order_by(models.Product.likes.desc()).all()
+    except Exception as e:
+        flash("Error: {e}")
+    return render_template('whats_hot.html', products=products, logged=logged, home=home, form=form)
+    
+
+
 # @csrf.exempt
-@app.route('/vote', methods=['POST', 'GET'])
+@app.route('/vote', methods=['POST'])
 def vote():
-	data = json.loads(request.data)
-	product_id = int(data.get('product_id'))
-	product = models.Product.query.get(id)
+    data = json.loads(request.data)
+    idea_id = int(data.get('idea_id'))
+    product = models.Product.query.get(idea_id)
 
-	if data.get('vote_type') == "up":
-		product.likes += 1
+    # if there exists a entry in the "LIKE" model that has user_id AND product_ID then:
+    # delete that entry and decrement the likes
+    # else create it
+    # fix hidden search form btn
+    # add css to buttons?
+    logged = is_logged()
+    if logged:
+        customer = models.Customer.query.filter_by(username=current_user.username).first()
+        like = models.Like.query.filter_by(customer_id=customer.id, product_id=idea_id).first()
+        product = models.Product.query.get(idea_id)
 
-	db.session.commit()
-	return json.dumps({'status':'OK','likes': product.likes})
+        if like:
+            # If the like already exists, delete it and decrement likes
+            db.session.delete(like)
+            product.likes -= 1
+            db.session.commit()
+        else:
+            # If the like doesn't exist, create it and increment likes
+            num_ids = models.Like.query.count()
+            new_like = models.Like(id=num_ids+1, customer_id=customer.id, product_id=idea_id)
+            db.session.add(new_like)
+            product.likes += 1
+            db.session.commit()
+    return json.dumps({'status':'OK','likes': product.likes})
