@@ -18,63 +18,69 @@
 				<a href="/inventory" class="btn btn-block btn-lg btn-dark">Edit Inventory</a>
 				<br>
 			{% else %}
-				{% if results %}
-					{% for product in results %}
-							{% if loop.index % 3 == 1 %}
-								<br>
-								<div class="card-deck">
-							{% endif %}
-							<div class="card">
-								<img class="card-img-top" src="{{ url_for('static', filename='images/' + product.img_url) }}" alt="{{ product.name }}" style="height: 200px; object-fit: contain;">
-								<div class="card-body">
-									<h2 class="card-title">{{ product.name }}</h2>
-									<h3 class="card-text">£{{ product.price }}</h3>
-									<p class="card-text">{{ product.description[:100] ~ '...' }}</p>
-								</div>
-								<div class="card-footer">
-									<small class="text-muted"><a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-block buy-btn">Buy</a></small>
-									{% if logged %}
-										<br>
-										<a class="vote" id="{{ product.id }}"><button class="btn btn-block like-btn">Like {{ product.likes }}</button></a>
-									{% endif %}
-								</div>
-							</div>
-						{% if loop.index % 3 == 0 %}
-							</div>
-						{% endif %}
-					{% endfor %}
+				{% if found == False %}
+					<h2>No products found with these search terms. Please try again using different terms.</h2>
 				{% else %}
-					{% if products %}
-						{% for product in products %}
-							{% if loop.index % 3 == 1 %}
-								<br>
-								<div class="card-deck">
-							{% endif %}
-							<div class="card">
-								<img class="card-img-top" src="{{ url_for('static', filename='images/' + product.img_url) }}" alt="{{ product.name }}" style="height: 200px; object-fit: contain;">
-								<div class="card-body">
-									<h2 class="card-title">{{ product.name }}</h2>
-									<h3 class="card-text">£{{ product.price }}</h3>
-									<p class="card-text">{{ product.description[:100] ~ '...' }}</p>
+					{% if results %}
+						{% for product in results %}
+								{% if loop.index % 3 == 1 %}
+									<br>
+									<div class="card-deck">
+								{% endif %}
+								<div class="card">
+									<img class="card-img-top" src="{{ url_for('static', filename='images/' + product.img_url) }}" alt="{{ product.name }}" style="height: 200px; object-fit: contain;">
+									<div class="card-body">
+										<h2 class="card-title">{{ product.name }}</h2>
+										<h3 class="card-text">£{{ product.price }}</h3>
+										<p class="card-text">{{ product.description[:100] ~ '...' }}</p>
+									</div>
+									<div class="card-footer">
+										<small class="text-muted"><a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-block buy-btn">Buy</a></small>
+										{% if logged %}
+											<br>
+											<a class="vote" id="{{ product.id }}"><button class="btn btn-block like-btn">Like {{ product.likes }}</button></a>
+										{% endif %}
+									</div>
 								</div>
-								<div class="card-footer">
-									<small class="text-muted"><a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-block buy-btn">Buy</a>
-									{% if logged %}
-										<br>
-										<a class="vote" id="{{ product.id }}"><button class="btn btn-block like-btn">Like {{ product.likes }}</button></a>
-									{% endif %}
-									</small>
-								</div>
-							</div>
-							{% if loop.index % 3 == 0 or loop.last %}
+							{% if loop.index % 3 == 0 %}
 								</div>
 							{% endif %}
 						{% endfor %}
+						<br>
 					{% else %}
-						<p>No products in database. Manager must log in and add products to database.</p>
+						{% if products %}
+							{% for product in products %}
+								{% if loop.index % 3 == 1 %}
+									<br>
+									<div class="card-deck">
+								{% endif %}
+								<div class="card">
+									<img class="card-img-top" src="{{ url_for('static', filename='images/' + product.img_url) }}" alt="{{ product.name }}" style="height: 200px; object-fit: contain;">
+									<div class="card-body">
+										<h2 class="card-title">{{ product.name }}</h2>
+										<h3 class="card-text">£{{ product.price }}</h3>
+										<p class="card-text">{{ product.description[:100] ~ '...' }}</p>
+									</div>
+									<div class="card-footer">
+										<small class="text-muted"><a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-block buy-btn">Buy</a>
+										{% if logged %}
+											<br>
+											<a class="vote" id="{{ product.id }}"><button class="btn btn-block like-btn">Like {{ product.likes }}</button></a>
+										{% endif %}
+										</small>
+									</div>
+								</div>
+								{% if loop.index % 3 == 0 or loop.last %}
+									</div>
+								{% endif %}
+							{% endfor %}
+						{% else %}
+							<p>No products in database. Manager must log in and add products to database.</p>
+						{% endif %}
 					{% endif %}
 				{% endif %}
 			{% endif %}
+		<br>
 		<br>
 		<div class="footer">
 			This website is for educational purposes ONLY.

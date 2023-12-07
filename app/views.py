@@ -42,11 +42,14 @@ def index():
     form = SearchForm()
     is_manager = False
     results = []
+    found = True
 
     # Search bar db query
     if form.validate_on_submit():
         results = models.Product.query.filter(
             models.Product.name.ilike(f'%{form.terms.data}%')).all()
+        if results == []:
+            found = False
 
     total_products = models.Product.query.count()
 
@@ -71,7 +74,8 @@ def index():
 
     return render_template('index.html', form=form, logged=logged,
                            products=products, results=results,
-                           is_manager=is_manager, home=home)
+                           is_manager=is_manager, home=home,
+                           found=found)
 
 
 @app.route('/login', methods=['GET', 'POST'])
