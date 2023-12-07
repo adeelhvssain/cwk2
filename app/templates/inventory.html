@@ -1,43 +1,41 @@
 {% extends "base.html" %}
 
-
 {% block content %}
-
-<body class="bg-light">
-
-	<div class="container">
-		<div class="py-5 text-center">
-			<h1>Add inventory</h1>
-			<p class="lead"><em>Update the stock of products using their ID.</em></p>
-			<!-- text-center -->
+	<body class="bg-light">
+		<div class="container">
+			<div class="py-5 text-center">
+				<h1>Add inventory</h1>
+				<p class="lead"><em>Update the stock of products using their ID.</em></p>
+				<!-- text-center -->
+			</div>
+			<div class="row">
+				<div class="col">
+					<div class="mb-3">
+						<form  action="" method="post" role="form" name="add_inventory">
+							<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+							{{ form.csrf }}
+							<div class="form-group">
+								<label for="id" class="sr-only">Product ID</label>
+								<input type="text" class="form-control" id="id" name="id" placeholder="Product ID">
+								{% for error in form.id.errors %}
+								<div class="alert alert-danger" role="alert">
+								[{{ error }}]
+								</div>
+								{% endfor %}
+								<br>
+								<label for="quantity" class="sr-only">New quantity</label>
+								<input type="text" class="form-control" id="quantity" name="quantity" placeholder="New quantity">
+								{% for error in form.quantity.errors %}
+								<div class="alert alert-danger" role="alert">
+								[{{ error }}]
+								</div>
+								{% endfor %}
+							</div>
+							<button type="submit" class="btn btn-lg btn-block btn-dark btn-submit">Update inventory</button>
+						</form>
+					</div>
+				</div>
+			</div>
 		</div>
-		<div class="row">
-			<div class="col">
-				<div class="mb-3">
-                    <form  action="" method="post" role="form" name="add_inventory">
-					  	<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-						{{ form.csrf }}
-						<div class="form-group">
-							<label for="id" class="sr-only">Product ID</label>
-							<input type="text" class="form-control" id="id" name="id" placeholder="Product ID">
-							{% for error in form.id.errors %}
-							<div class="alert alert-danger" role="alert">
-							  [{{ error }}]
-							</div>
-						  	{% endfor %}
-							<br>
-							<label for="quantity" class="sr-only">New quantity</label>
-                            <input type="text" class="form-control" id="quantity" name="quantity" placeholder="New quantity">
-							{% for error in form.quantity.errors %}
-							<div class="alert alert-danger" role="alert">
-							  [{{ error }}]
-							</div>
-						  {% endfor %}
-						</div>
-						<button type="submit" class="btn btn-lg btn-block btn-dark btn-submit">Update inventory</button>
-					</form>
-	       </div>
-	      </div>
-	</div>
-</body>
+	</body>
 {% endblock %}

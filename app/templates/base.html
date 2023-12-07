@@ -1,10 +1,10 @@
 <!DOCTYPE HTML>
-<html lang="en">
+  <html lang="en">
     <head>
       <!-- Bootstrap CSS -->
       <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.2/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
       <meta name="csrf-token" content="{{csrf_token()}}">
-      <!-- my links -->
+
       <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
       <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
       <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js" integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut" crossorigin="anonymous"></script>
@@ -14,81 +14,76 @@
       <script type="text/javascript" src="{{ url_for('static', filename='vote.js') }}" ></script>
       <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
       <style>
-      ul#menu li {
+        ul#menu li {
           display:inline;
-      }
-      p, h1, h2, h3, h4, h5, h6 {
-        text-align: center;
-      }
-
-      body {
-            /* Set the background image */
-            background-image: url("{{ url_for('static', filename='images/bg1.png') }}");
-            
-            /* Specify background properties */
-            background-size: cover; /* Cover the entire viewport */
-            background-position: center; /* Center the image */
-            background-repeat: no-repeat; /* Do not repeat the image */
-            background-attachment: fixed; /* Fixed background */
-
-            /* Set text color to white */
-            /* color: #ffffff; */
         }
 
-      label[for="terms"] {
-        color: #ffffff;; /* Replace with your desired color code */
-      }
+        p, h1, h2, h3, h4, h5, h6 {
+          text-align: center;
+        }
 
-      .navbar-nav .nav-item .nav-link {
-        color: #00cccc;
-      }
+        body {
+          background-image: url("{{ url_for('static', filename='images/bg1.png') }}");
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          background-attachment: fixed;
+        }
 
-      /* Default styles for Buy button */
-      .buy-btn {
-          background-color: #00cccc; /* Darker version of #00cccc */
-          color: #333333; /* Text color */
-          padding: 10px 20px; /* Adjust padding as needed */
-          border: none;
-          cursor: pointer;
-      }
-
-      /* Hover styles for Buy button */
-      .buy-btn:hover {
-          background-color: #006666; /* Darker version of the hover color */
+        label[for="terms"] {
           color: #ffffff;
-      }
+        }
 
-      /* Default styles for Like button */
-      .like-btn {
-          background-color: #333333; /* Button color */
-          color: #00cccc; /* Text color */
-          padding: 10px 20px; /* Adjust padding as needed */
+        .navbar-nav .nav-item .nav-link {
+          color: #00cccc;
+        }
+
+        .buy-btn {
+          background-color: #00cccc;
+          color: #333333;
+          padding: 10px 20px;
           border: none;
           cursor: pointer;
-      }
+        }
 
-      /* Hover styles for Like button */
-      .like-btn:hover {
-          background-color: #1a1a1a; /* Darker version of the hover color */
+        .buy-btn:hover {
+          background-color: #006666;
+          color: #ffffff;
+        }
+
+        .like-btn {
+          background-color: #333333;
+          color: #00cccc;
+          padding: 10px 20px;
+          border: none;
+          cursor: pointer;
+        }
+
+        .like-btn:hover {
+          background-color: #1a1a1a;
           color: #00cccc; 
-      }
+        }
 
+        .prod-img {
+          width: 400px;
+          height: 300px;
+          object-fit: contain;
+        }
 
-      
-      .footer {
-            background-color: #333333;
-            color: #00cccc;
-            text-align: center;
-            padding: 10px;
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-      }
+        .footer {
+          background-color: #333333;
+          color: #00cccc;
+          text-align: center;
+          padding: 10px;
+          position: fixed;
+          bottom: 0;
+          width: 100%;
+        }
       </style>
 
       {% if title %}
           <title>{{ title }}</title>
-          {% else %}
+      {% else %}
           <title>GameZone</title>
       {% endif %}
 
@@ -96,54 +91,55 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     </head>
+
     <body>
       <nav class="navbar navbar-expand-sm navbar-dark" style="background-color: #333333;">
         <a class="navbar-brand">
-            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="GameZone Logo" width="75" height="25" class="d-inline-block align-top">
+          <img src="{{ url_for('static', filename='images/logo.png') }}" alt="GameZone Logo" width="75" height="25" class="d-inline-block align-top">
         </a>
     
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
+          <span class="navbar-toggler-icon"></span>
         </button>
     
         <div class="collapse navbar-collapse justify-content-center" id="navbarSupportedContent">
             <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link" href="/">Home <span class="sr-only">(current)</span></a></li>
-                <li class="nav-item"><a class="nav-link" href="/customer_orders">Your Orders</a></li>
-                <li class="nav-item"><a class="nav-link" href="/whats_hot">What's Hot</a></li>             
+              <li class="nav-item"><a class="nav-link" href="/">Home <span class="sr-only">(current)</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="/customer_orders">Your Orders</a></li>
+              <li class="nav-item"><a class="nav-link" href="/whats_hot">What's Hot</a></li>             
             </ul>
         </div>
-      <!-- Logout button -->
-      {% if logged %}
-      {% if is_manager == False %}
-        {% if home %}
-        {% if form %}
-          <form class="form-inline my-2 my-lg-0" action="" method="post" role="form" name="search">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-            {{ form.csrf }}
-            <div class="form-group">
-                <label for="terms" class="sr-only">Search</label>
-                <input type="text" class="form-control" id="terms" name="terms" placeholder="Search">
-                {% for error in form.terms.errors %}
-                    <div class="alert alert-danger" role="alert">
-                        [{{ error }}]
-                    </div>
-                {% endfor %}
-            </div>
-        </form>
+
+        {% if logged %}
+          {% if is_manager == False %}
+            {% if home %}
+              {% if form %}
+                <form class="form-inline my-2 my-lg-0" action="" method="post" role="form" name="search">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                  {{ form.csrf }}
+                  <div class="form-group">
+                      <label for="terms" class="sr-only">Search</label>
+                      <input type="text" class="form-control" id="terms" name="terms" placeholder="Search">
+                      {% for error in form.terms.errors %}
+                          <div class="alert alert-danger" role="alert">
+                            [{{ error }}]
+                          </div>
+                      {% endfor %}
+                  </div>
+              </form>
+              {% endif %}
+            {% endif %}
+
+            <form method="post" action="{{ url_for('index') }}" style="margin-left: 10px;">
+              {{ form.hidden_tag() }}
+              <button type="submit" name="basket_button" class="btn btn-secondary mr-2">Basket</button>
+            </form>
+
+          {% endif %}
+          <a href="/logout" class="btn btn-danger ml-2">Logout</a>
+        {% else %}
+          <a href="/login" class="btn btn-danger ml-2">Login</a>
         {% endif %}
-        {% endif %}
-        <form method="post" action="{{ url_for('index') }}" style="margin-left: 10px;">
-          {{ form.hidden_tag() }}
-          <button type="submit" name="basket_button" class="btn btn-secondary mr-2">Basket</button>
-        </form>
-        {% endif %}
-        <a href="/logout" class="btn btn-danger ml-2">Logout</a>
-      {% else %}
-      <a href="/login" class="btn btn-danger ml-2">Login</a>
-		{% endif %}
-    
-        </div>
       </nav>
       
       <div class="container-fluid">
@@ -151,15 +147,15 @@
           {% if messages %}
             {% for message in messages %}
             <div class="alert alert-info">
-                  {{ message }}
+              {{ message }}
             </div>
             {% endfor %}
 
           {% endif %}
         {% endwith %}
         {% block content %}{% endblock %}
-
-        </div>
+      </div>
+      
       <script integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
       <script integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut" crossorigin="anonymous"></script>
       <script integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k" crossorigin="anonymous"></script>

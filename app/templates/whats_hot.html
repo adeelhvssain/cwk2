@@ -1,24 +1,17 @@
 {% extends "base.html" %}
 
-
 {% block content %}
-
-<style>	
-</style>
-<head>
-	<!-- <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}"> -->
-	<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-</head>
-<body class="bg-light">
-
-		<div class="py-5 text-center">
-			<h1>What's Hot</h1>
-			<p class="lead"><em>These are the most liked games currently! Grab them while you can...</em></p>
-			<!-- text-center -->
-		</div>
-		{% if is_manager %}
+    <head>
+        <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    </head>
+    <body class="bg-light">
+        <div class="py-5 text-center">
+            <h1>What's Hot</h1>
+            <p class="lead"><em>These are the most liked games currently! Grab them while you can...</em></p>
+        </div>
+        {% if is_manager %}
             <h2>You cannot buy products whilst logged in as a manager.</h2>
-		{% else %}
+        {% else %}
             {% if products %}
                 {% for product in products %}
                     {% if loop.index % 3 == 1 %}
@@ -28,17 +21,17 @@
                     <div class="card">
                         <img class="card-img-top" src="{{ url_for('static', filename='images/' + product.img_url) }}" alt="{{ product.name }}" style="height: 200px; object-fit: contain;">
                         <div class="card-body">
-                        <h2 class="card-title">{{ product.name }}</h2>
-                        <h3 class="card-text">£{{ product.price }}</h3>
-                        <p class="card-text">This product is #{{ loop.index }} most liked!</p>
+                            <h2 class="card-title">{{ product.name }}</h2>
+                            <h3 class="card-text">£{{ product.price }}</h3>
+                            <p class="card-text">This product is #{{ loop.index }} most liked!</p>
                         </div>
                         <div class="card-footer">
-                        <small class="text-muted"><a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-block buy-btn">Buy</a>
-							{% if logged %}
-								<br>
-								<a class="vote" id="{{ product.id }}"><button class="btn btn-block like-btn">Like {{ product.likes }}</button></a>
-							{% endif %}
-                        </small>
+                            <small class="text-muted"><a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-block buy-btn">Buy</a>
+                                {% if logged %}
+                                    <br>
+                                    <a class="vote" id="{{ product.id }}"><button class="btn btn-block like-btn">Like {{ product.likes }}</button></a>
+                                {% endif %}
+                            </small>
                         </div>
                     </div>
                     {% if loop.index % 3 == 0 or loop.last %}
@@ -48,8 +41,8 @@
             {% else %}
                 <p>No products in database. Manager must log in and add products to database.</p>
             {% endif %}
-		{% endif %}
+        {% endif %}
 
-		<br>
-</body>
+        <br>
+    </body>
 {% endblock %}

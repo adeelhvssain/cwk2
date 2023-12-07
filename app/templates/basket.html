@@ -3,74 +3,41 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-{% block title %} GameZone {% endblock %}
-
-
 {% block content %}
-
-<style>
-	/* Adjust the width and height as needed */
-	.product-container {
-		float: left;
-		margin-right: 20px; /* Adjust the spacing between products */
-	}
-
-	.product-image {
-		width: 200px; /* Set your desired width */
-		height: auto; /* Maintain aspect ratio */
-	}
-</style>
-<head>
-	<link rel="icon" href="{{ url_for('static', filename='images/GZ.png') }}" type="image/x-icon">
-</head>
-<body class="bg-light">
-
-
-	<div class="container-fluid">
+	<body class="bg-light">
 		<div class="py-5 text-center">
 			<h1>BASKET.</h1>
 			<p class="lead"><em>Add more items!</em></p>
-			<!-- text-center -->
 		</div>
-	{% if products %}
-	<h2>Your total is £{{ total }}</h2>
-		{% for product in products %}
-			{% if loop.index % 3 == 1 %}
-				<br>
-				<div class="card-deck">
-			{% endif %}
-			<div class="card">
-			<img class="card-img-top" src="{{ url_for('static', filename='images/' + product.img_url) }}" alt="{{ product.name }}" style="height: 200px; object-fit: contain;">
-			<div class="card-body">
-				<h5 class="card-title">{{ product.name }}</h5>
-				<h6 class="card-text">£{{ product.price }}</h6>
-				<h6 class="card-text">Quantity: {{ quantities[loop.index0] }}</h6>
-			</div>
-			<div class="card-footer">
-				<small class="text-muted"><a href="{{ url_for('remove_item',customer_id=customer_id, product_id=product.id) }}" class="btn btn-block btn-danger">Remove from basket</a></small>
-			</div>
-			</div>
-		{% if loop.index % 3 == 0 or loop.last %}
-			</div>
+		{% if products %}
+			<h2>Your total is £{{ total }}</h2>
+				{% for product in products %}
+					{% if loop.index % 3 == 1 %}
+						<br>
+						<div class="card-deck">
+					{% endif %}
+					<div class="card">
+						<img class="card-img-top" src="{{ url_for('static', filename='images/' + product.img_url) }}" alt="{{ product.name }}" style="height: 200px; object-fit: contain;">
+						<div class="card-body">
+							<h5 class="card-title">{{ product.name }}</h5>
+							<h6 class="card-text">£{{ product.price }}</h6>
+							<h6 class="card-text">Quantity: {{ quantities[loop.index0] }}</h6>
+						</div>
+						<div class="card-footer">
+							<small class="text-muted"><a href="{{ url_for('remove_item',customer_id=customer_id, product_id=product.id) }}" class="btn btn-block btn-danger">Remove from basket</a></small>
+						</div>
+					</div>
+					{% if loop.index % 3 == 0 or loop.last %}
+						</div>
+					{% endif %}
+				{% endfor %}
+				<form method="post" action="{{ url_for('basket', customer_id=customer_id) }}">
+					{{ form.hidden_tag() }}  <!-- Include the CSRF token -->
+					<br>
+					<button type="submit" class="btn btn-block btn-lg like-btn" name="order_button">Order</button>
+				</form>
+		{% else %}
+			<h3>No items in basket. Start shopping now!</h3>
 		{% endif %}
-		{% endfor %}
-		<form method="post" action="{{ url_for('basket', customer_id=customer_id) }}">
-			{{ form.hidden_tag() }}  <!-- Include the CSRF token -->
-			<br>
-			<button type="submit" class="btn btn-block btn-lg like-btn" name="order_button">Order</button>
-		</form>
-	{% else %}
-		<h3>No items in basket. Start shopping now!</h3>
-	{% endif %}
-
-
-				</div>
-	      	</div>
-	        <br /><br />
-		</div>
-
-		
-		<!-- container -->
-	</div>
-</body>
+	</body>
 {% endblock %}

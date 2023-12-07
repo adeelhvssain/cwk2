@@ -1,90 +1,83 @@
 {% extends "base.html" %}
 
-
 {% block content %}
-
-<style>	
-</style>
-<head>
-	<!-- <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}"> -->
-	<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-</head>
-<body class="bg-light">
-
-		<div class="py-5 text-center">
-			<h1>GameZone.</h1>
-			<p class="lead"><em>Probably the best video game retailer in the UK.</em></p>
-			<!-- text-center -->
-		</div>
-		{% if is_manager %}
-			<a href="/add_product" class="btn btn-block btn-lg buy-btn">Add Product</a>
-			<br>
-			<a href="/orders" class="btn btn-block btn-lg like-btn">All Orders</a>
-			<br>
-			<a href="/inventory" class="btn btn-block btn-lg btn-dark">Edit Inventory</a>
-			<br>
-		{% else %}
-			{% if results %}
-				{% for product in results %}
-						{% if loop.index % 3 == 1 %}
-							<br>
-							<div class="card-deck">
-						{% endif %}
-						<div class="card">
-						<img class="card-img-top" src="{{ url_for('static', filename='images/' + product.img_url) }}" alt="{{ product.name }}" style="height: 200px; object-fit: contain;">
-						<div class="card-body">
-							<h2 class="card-title">{{ product.name }}</h2>
-							<h3 class="card-text">£{{ product.price }}</h3>
-							<p class="card-text">{{ product.description[:100] ~ '...' }}</p>
-						</div>
-						<div class="card-footer">
-							<small class="text-muted"><a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-block buy-btn">Buy</a></small>
-							{% if logged %}
-								<br>
-								<a class="vote" id="{{ product.id }}"><button class="btn btn-block like-btn">Like {{ product.likes }}</button></a>
-							{% endif %}
-						</div>
-						</div>
-					{% if loop.index % 3 == 0 %}
-						</div>
-					{% endif %}
-				{% endfor %}
+	<head>
+		<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+	</head>
+	<body class="bg-light">
+			<div class="py-5 text-center">
+				<h1>GameZone.</h1>
+				<p class="lead"><em>Probably the best video game retailer in the UK.</em></p>
+				<!-- text-center -->
+			</div>
+			{% if is_manager %}
+				<a href="/add_product" class="btn btn-block btn-lg buy-btn">Add Product</a>
+				<br>
+				<a href="/orders" class="btn btn-block btn-lg like-btn">All Orders</a>
+				<br>
+				<a href="/inventory" class="btn btn-block btn-lg btn-dark">Edit Inventory</a>
+				<br>
 			{% else %}
-				{% if products %}
-					{% for product in products %}
-						{% if loop.index % 3 == 1 %}
-							<br>
-							<div class="card-deck">
-						{% endif %}
-						<div class="card">
-						  <img class="card-img-top" src="{{ url_for('static', filename='images/' + product.img_url) }}" alt="{{ product.name }}" style="height: 200px; object-fit: contain;">
-						  <div class="card-body">
-							<h2 class="card-title">{{ product.name }}</h2>
-							<h3 class="card-text">£{{ product.price }}</h3>
-							<p class="card-text">{{ product.description[:100] ~ '...' }}</p>
-						  </div>
-						  <div class="card-footer">
-							<small class="text-muted"><a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-block buy-btn">Buy</a>
-							{% if logged %}
+				{% if results %}
+					{% for product in results %}
+							{% if loop.index % 3 == 1 %}
 								<br>
-								<a class="vote" id="{{ product.id }}"><button class="btn btn-block like-btn">Like {{ product.likes }}</button></a>
+								<div class="card-deck">
 							{% endif %}
-							</small>
-						  </div>
-						</div>
-						{% if loop.index % 3 == 0 or loop.last %}
+							<div class="card">
+								<img class="card-img-top" src="{{ url_for('static', filename='images/' + product.img_url) }}" alt="{{ product.name }}" style="height: 200px; object-fit: contain;">
+								<div class="card-body">
+									<h2 class="card-title">{{ product.name }}</h2>
+									<h3 class="card-text">£{{ product.price }}</h3>
+									<p class="card-text">{{ product.description[:100] ~ '...' }}</p>
+								</div>
+								<div class="card-footer">
+									<small class="text-muted"><a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-block buy-btn">Buy</a></small>
+									{% if logged %}
+										<br>
+										<a class="vote" id="{{ product.id }}"><button class="btn btn-block like-btn">Like {{ product.likes }}</button></a>
+									{% endif %}
+								</div>
+							</div>
+						{% if loop.index % 3 == 0 %}
 							</div>
 						{% endif %}
 					{% endfor %}
 				{% else %}
-					<p>No products in database. Manager must log in and add products to database.</p>
+					{% if products %}
+						{% for product in products %}
+							{% if loop.index % 3 == 1 %}
+								<br>
+								<div class="card-deck">
+							{% endif %}
+							<div class="card">
+								<img class="card-img-top" src="{{ url_for('static', filename='images/' + product.img_url) }}" alt="{{ product.name }}" style="height: 200px; object-fit: contain;">
+								<div class="card-body">
+									<h2 class="card-title">{{ product.name }}</h2>
+									<h3 class="card-text">£{{ product.price }}</h3>
+									<p class="card-text">{{ product.description[:100] ~ '...' }}</p>
+								</div>
+								<div class="card-footer">
+									<small class="text-muted"><a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-block buy-btn">Buy</a>
+									{% if logged %}
+										<br>
+										<a class="vote" id="{{ product.id }}"><button class="btn btn-block like-btn">Like {{ product.likes }}</button></a>
+									{% endif %}
+									</small>
+								</div>
+							</div>
+							{% if loop.index % 3 == 0 or loop.last %}
+								</div>
+							{% endif %}
+						{% endfor %}
+					{% else %}
+						<p>No products in database. Manager must log in and add products to database.</p>
+					{% endif %}
 				{% endif %}
 			{% endif %}
-		{% endif %}
-
 		<br>
 		<div class="footer">
 			This website is for educational purposes ONLY.
 		</div>
-</body>
+	</body>
 {% endblock %}

@@ -328,7 +328,8 @@ def customer_orders():
     # Step 2: Pass the orders to the template
     return render_template('customer_orders.html', orders=orders,
                            logged=logged, home=False, form=form,
-                           is_manager=is_manager)
+                           is_manager=is_manager,
+                           title="Your Orders | GZ")
 
 
 @app.route('/order_details/<int:order_id>', methods=['GET'])
