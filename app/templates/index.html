@@ -12,22 +12,17 @@
 <body class="bg-light">
 
 		<div class="py-5 text-center">
-			<h2>GameZone.</h2>
+			<h1>GameZone.</h1>
 			<p class="lead"><em>Probably the best video game retailer in the UK.</em></p>
 			<!-- text-center -->
 		</div>
 		{% if is_manager %}
-			<a href="/add_product">
-				<button class="btn btn-block btn-lg btn-secondary">Add Product</button>
-			</a>
+			<a href="/add_product" class="btn btn-block btn-lg buy-btn">Add Product</a>
 			<br>
-			<a href="/orders">
-				<button class="btn btn-block btn-lg btn-dark">All Orders</button>
-			</a>
+			<a href="/orders" class="btn btn-block btn-lg like-btn">All Orders</a>
 			<br>
-			<a href="/inventory">
-				<button class="btn btn-block btn-lg btn-warning">Edit Inventory</button>
-			</a>
+			<a href="/inventory" class="btn btn-block btn-lg btn-dark">Edit Inventory</a>
+			<br>
 		{% else %}
 			{% if results %}
 				{% for product in results %}
@@ -38,14 +33,16 @@
 						<div class="card">
 						<img class="card-img-top" src="{{ url_for('static', filename='images/' + product.img_url) }}" alt="{{ product.name }}" style="height: 200px; object-fit: contain;">
 						<div class="card-body">
-							<h5 class="card-title">{{ product.name }}</h5>
-							<h6 class="card-text">£{{ product.price }}</h6>
+							<h2 class="card-title">{{ product.name }}</h2>
+							<h3 class="card-text">£{{ product.price }}</h3>
 							<p class="card-text">{{ product.description[:100] ~ '...' }}</p>
 						</div>
 						<div class="card-footer">
-							<small class="text-muted"><a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-block btn-warning">Buy</a></small>
-							<br>
-							<a class="vote" id="{{ product.id }}"><button class="btn btn-block btn-dark">Like {{ product.likes }}</button></a>
+							<small class="text-muted"><a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-block buy-btn">Buy</a></small>
+							{% if logged %}
+								<br>
+								<a class="vote" id="{{ product.id }}"><button class="btn btn-block like-btn">Like {{ product.likes }}</button></a>
+							{% endif %}
 						</div>
 						</div>
 					{% if loop.index % 3 == 0 %}
@@ -62,14 +59,16 @@
 						<div class="card">
 						  <img class="card-img-top" src="{{ url_for('static', filename='images/' + product.img_url) }}" alt="{{ product.name }}" style="height: 200px; object-fit: contain;">
 						  <div class="card-body">
-							<h5 class="card-title">{{ product.name }}</h5>
-							<h6 class="card-text">£{{ product.price }}</h6>
+							<h2 class="card-title">{{ product.name }}</h2>
+							<h3 class="card-text">£{{ product.price }}</h3>
 							<p class="card-text">{{ product.description[:100] ~ '...' }}</p>
 						  </div>
 						  <div class="card-footer">
-							<small class="text-muted"><a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-block btn-warning">Buy</a>
+							<small class="text-muted"><a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-block buy-btn">Buy</a>
+							{% if logged %}
 								<br>
-								<a class="vote" id="{{ product.id }}"><button class="btn btn-block btn-dark">Like {{ product.likes }}</button></a>
+								<a class="vote" id="{{ product.id }}"><button class="btn btn-block like-btn">Like {{ product.likes }}</button></a>
+							{% endif %}
 							</small>
 						  </div>
 						</div>
@@ -84,5 +83,8 @@
 		{% endif %}
 
 		<br>
+		<div class="footer">
+			This website is for educational purposes ONLY.
+		</div>
 </body>
 {% endblock %}

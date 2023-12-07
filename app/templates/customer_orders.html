@@ -7,6 +7,10 @@
     <body>
     <br>
     <h1>Your Orders</h1>
+    {% if is_manager %}
+        <h2>This page is for customers to see their orders.</h2>
+        <h3>To see all orders go to Home -> All Orders</h3>
+    {% else %}
     {% if logged %}
         {% if orders %}
         <table class="table table-xl table-hover table-striped table-dark" id="ordersTable">
@@ -21,7 +25,7 @@
                 {% for order in orders %}
                     <tr class="order-row" data-order-id="{{ order.id }}">
                         <td>{{ order.id }}</td>
-                        <td>{{ order.order_date }}</td>
+                        <td>{{ (order.order_date).strftime("%H:%M %d/%m/%Y") }}</td>
                         <td>
                             <!-- Use a button with a class 'view-details-btn' and include data attributes for order details -->
                             <button class="btn btn-block btn-outline-light view-details-btn"
@@ -41,13 +45,14 @@
     {% else %}
         <h1>Log in to see your orders.</h1>
     {% endif %}
+    {% endif %}
 
     <!-- Modal for displaying order details -->
     <div class="modal fade" id="orderDetailsModal" tabindex="-1" role="dialog" aria-labelledby="orderDetailsModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="orderDetailsModalLabel">Order Details</h5>
+                    <h2 class="modal-title" id="orderDetailsModalLabel">Order Details</h2>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>

@@ -15,12 +15,12 @@ $(document).ready(function() {
 		var clicked_obj = $(this);
 
 		// Which idea was clicked? Which button?
-		var idea_id = $(this).attr('id');
+		var product_id = $(this).attr('id');
 
 		$.ajax({
 			url: '/vote',
 			type: 'POST',
-			data: JSON.stringify({ idea_id: idea_id}),
+			data: JSON.stringify({ product_id: product_id}),
 			contentType: "application/json; charset=utf-8",
         	dataType: "json",
 			success: function(response){

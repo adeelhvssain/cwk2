@@ -23,21 +23,26 @@
 <h6>{{ product.description }}</h6>
 <p>Inventory: {{ stock }}</p>
 {% if logged %}
+	{% if stock == 0 %}
+		<h3>This product is SOLD OUT!</h3>
+		<p>Check back later to see if it's been restocked.</p>
+	{% else %}
 	<form  action="" method="post" role="form" name="addtobasket">
 		<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 	{{ form.csrf }}
 	<div class="form-group">
 		<label for="quantity" class="sr-only">Quantity</label>
-		<input type="text" class="form-control" id="quantity" name="quantity" placeholder="Quantity">
+		<input type="text" class="form-control" id="quantity" name="quantity" placeholder="Quantity" value=1>
 		{% for error in form.quantity.errors %}
 		<div class="alert alert-danger" role="alert">
 			[{{ error }}]
 		</div>
 			{% endfor %}
 	</div>
-	<button type="submit" class="btn btn-lg btn-block btn-secondary">Add to basket</button>
+	<button type="submit" class="btn btn-lg btn-block btn-dark">Add to basket</button>
 	</form>
 	<br>
+	{% endif %}
 {% else %}
 	<h5>You need to be logged in to add an item to the basket!</h5>
 {% endif %}

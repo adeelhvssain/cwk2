@@ -3,9 +3,7 @@ from flask import render_template, flash, request, redirect, abort, url_for, jso
 from flask_login import LoginManager, login_user, logout_user, UserMixin, current_user
 from .forms import LoginForm, SignupForm, SearchForm, AddProductForm, AddToBasketForm, OrderForm, InventoryForm
 from sqlalchemy.sql.expression import func
-import json
-import random
-import bcrypt
+import json, random, bcrypt
 from datetime import datetime
 from sqlalchemy.exc import IntegrityError
 
@@ -242,24 +240,29 @@ def basket(customer_id):
 
 @app.route('/orders', methods=['GET'])
 def orders():
+    logged = True
+    is_manager = True
     # Step 1: Query the Order table
     orders = models.Order.query.all()
 
     # Step 2: Pass the orders to the template
-    return render_template('orders.html', orders=orders)
+    return render_template('orders.html', orders=orders, logged=logged, is_manager=is_manager)
 
 @app.route('/customer_orders', methods=['GET'])
 def customer_orders():
     home = False
     form = SearchForm()
     logged = is_logged()
+    is_manager = False
     if logged:
         customer = models.Customer.query.filter_by(username=current_user.username).first()
+        if customer.id == 0:
+            is_manager = True
         orders = models.Order.query.filter_by(customer_id=customer.id).all()
     else:
         orders = None
     # Step 2: Pass the orders to the template
-    return render_template('customer_orders.html', orders=orders, logged=logged, home=home, form=form)
+    return render_template('customer_orders.html', orders=orders, logged=logged, home=home, form=form, is_manager=is_manager)
 
 @app.route('/order_details/<int:order_id>', methods=['GET'])
 def order_details(order_id):
@@ -272,6 +275,8 @@ def order_details(order_id):
 
 @app.route('/inventory', methods=['GET', 'POST'])
 def inventory():
+    logged = True
+    is_manager = True
     form = InventoryForm()
     if form.validate_on_submit():
         try:
@@ -286,7 +291,7 @@ def inventory():
             flash("Error occurred. Please check your inputs and try again. Error: {e}")
 
     # Render a template or return JSON, depending on your needs
-    return render_template('inventory.html', form=form)
+    return render_template('inventory.html', form=form, logged=logged, is_manager=is_manager)
 
 
 @app.route('/remove_item/<int:customer_id>/<int:product_id>', methods=['GET', 'POST'])
@@ -304,11 +309,16 @@ def whats_hot():
     home = False
     form = SearchForm()
     logged = is_logged()
+    is_manager = False
+    if logged:
+        customer = models.Customer.query.filter_by(username=current_user.username).first()
+        if customer.id == 0:
+            is_manager = True
     try:
         products = models.Product.query.order_by(models.Product.likes.desc()).all()
     except Exception as e:
         flash("Error: {e}")
-    return render_template('whats_hot.html', products=products, logged=logged, home=home, form=form)
+    return render_template('whats_hot.html', products=products, logged=logged, home=home, form=form, is_manager=is_manager)
     
 
 
@@ -316,19 +326,14 @@ def whats_hot():
 @app.route('/vote', methods=['POST'])
 def vote():
     data = json.loads(request.data)
-    idea_id = int(data.get('idea_id'))
-    product = models.Product.query.get(idea_id)
+    product_id = int(data.get('product_id'))
+    product = models.Product.query.get(product_id)
 
-    # if there exists a entry in the "LIKE" model that has user_id AND product_ID then:
-    # delete that entry and decrement the likes
-    # else create it
-    # fix hidden search form btn
-    # add css to buttons?
     logged = is_logged()
     if logged:
         customer = models.Customer.query.filter_by(username=current_user.username).first()
-        like = models.Like.query.filter_by(customer_id=customer.id, product_id=idea_id).first()
-        product = models.Product.query.get(idea_id)
+        like = models.Like.query.filter_by(customer_id=customer.id, product_id=product_id).first()
+        product = models.Product.query.get(product_id)
 
         if like:
             # If the like already exists, delete it and decrement likes
@@ -338,7 +343,7 @@ def vote():
         else:
             # If the like doesn't exist, create it and increment likes
             num_ids = models.Like.query.count()
-            new_like = models.Like(id=num_ids+1, customer_id=customer.id, product_id=idea_id)
+            new_like = models.Like(id=num_ids+1, customer_id=customer.id, product_id=product_id)
             db.session.add(new_like)
             product.likes += 1
             db.session.commit()

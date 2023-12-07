@@ -57,7 +57,7 @@
 		<form method="post" action="{{ url_for('basket', customer_id=customer_id) }}">
 			{{ form.hidden_tag() }}  <!-- Include the CSRF token -->
 			<br>
-			<button type="submit" class="btn btn-block btn-lg btn-warning" name="order_button">Order</button>
+			<button type="submit" class="btn btn-block btn-lg like-btn" name="order_button">Order</button>
 		</form>
 	{% else %}
 		<h3>No items in basket. Start shopping now!</h3>
