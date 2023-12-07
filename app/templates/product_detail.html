@@ -1,46 +1,36 @@
 {% extends "base.html" %}
 
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
-{% block title %} GameZone {% endblock %}
-
-
 {% block content %}
-<head>
-	<link rel="icon" href="{{ url_for('static', filename='images/GZ.png') }}" type="image/x-icon">
-	<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
-
-</head>
-<body>
-<br>
-<h1>{{ product.name }}</h1>
-<div class="center-image">
-<img src="{{ url_for('static', filename='images/' + product.img_url) }}" alt="{{ product.title }}" class="rounded mx-auto d-block">
-</div>
-<h4>£{{ product.price }}</h4>
-<h6>{{ product.description }}</h6>
-<p>Inventory: {{ stock }}</p>
-{% if logged %}
-	<form  action="" method="post" role="form" name="addtobasket">
-		<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-	{{ form.csrf }}
-	<div class="form-group">
-		<label for="quantity" class="sr-only">Quantity</label>
-		<input type="text" class="form-control" id="quantity" name="quantity" placeholder="Quantity">
-		{% for error in form.quantity.errors %}
-		<div class="alert alert-danger" role="alert">
-			[{{ error }}]
-		</div>
-			{% endfor %}
-	</div>
-	<button type="submit" class="btn btn-lg btn-block btn-secondary">Add to basket</button>
-	</form>
-	<br>
-{% else %}
-	<h5>You need to be logged in to add an item to the basket!</h5>
-{% endif %}
-
+	<body>
+		<br>
+		<h1>{{ product.name }}</h1>
+		<img src="{{ url_for('static', filename='images/' + product.img_url) }}" alt="{{ product.title }}" class="prod-img rounded mx-auto d-block">
+		<h4>£{{ product.price }}</h4>
+		<h6>{{ product.description }}</h6>
+		<p>Inventory: {{ stock }}</p>
+		{% if logged %}
+			{% if stock == 0 %}
+				<h3>This product is SOLD OUT!</h3>
+				<p>Check back later to see if it's been restocked.</p>
+			{% else %}
+				<form  action="" method="post" role="form" name="addtobasket">
+					<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+					{{ form.csrf }}
+					<div class="form-group">
+						<label for="quantity" class="sr-only">Quantity</label>
+						<input type="text" class="form-control" id="quantity" name="quantity" placeholder="Quantity" value=1>
+						{% for error in form.quantity.errors %}
+							<div class="alert alert-danger" role="alert">
+								[{{ error }}]
+							</div>
+						{% endfor %}
+					</div>
+					<button type="submit" class="btn btn-lg btn-block btn-dark">Add to basket</button>
+				</form>
+				<br>
+			{% endif %}
+		{% else %}
+			<h5>You need to be logged in to add an item to the basket!</h5>
+		{% endif %}
+	</body>
 {% endblock %}
-</body>

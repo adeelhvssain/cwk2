@@ -16,24 +16,18 @@ $(document).ready(function() {
 
 		// Which idea was clicked? Which button?
 		var product_id = $(this).attr('id');
-		var vote_type = $(this).children()[0].id;
 
 		$.ajax({
 			url: '/vote',
 			type: 'POST',
-			data: JSON.stringify({ product_id: product_id, vote_type: vote_type}),
+			data: JSON.stringify({ product_id: product_id}),
 			contentType: "application/json; charset=utf-8",
         	dataType: "json",
 			success: function(response){
-				console.log(response);
-
 				// Update the html rendered to reflect new count
 				// Check which count to update
-				if(vote_type == "up") {
-					clicked_obj.children()[1].innerHTML = " " + response.upvotes;
-				} else {
-					clicked_obj.children()[1].innerHTML = " " + response.downvotes;
-				}
+				clicked_obj.children()[0].innerHTML = "Like " + response.likes;
+
 			},
 			error: function(error){
 				console.log(error);

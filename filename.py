@@ -25,10 +25,10 @@ class OrderProduct(unittest.TestCase):
         db.create_all()
         self.client = app.test_client()
 
-        hashpass = bcrypt.hashpw('testpassword'.encode('utf-8'), bcrypt.gensalt())
-        test_user = models.Customer(username='testing6', password=hashpass)
-        db.session.add(test_user)
-        db.session.commit()
+        # hashpass = bcrypt.hashpw('testpassword'.encode('utf-8'), bcrypt.gensalt())
+        # test_user = models.Customer(username='testing6', password=hashpass)
+        # db.session.add(test_user)
+        # db.session.commit()
 
         response = self.client.post('/login', data=dict(
             username='testing5',
@@ -44,6 +44,13 @@ class OrderProduct(unittest.TestCase):
     def tearDown(self):
         db.session.remove()
         db.drop_all()
+
+    def test_index_page(self):
+        response = self.app.get('/')
+        self.assertEqual(response.status_code, 200)
+        # Check for content in the response
+        # Adjust this assertion based on the actual content when there are no products
+        self.assertIn(b'No products in database', response.data)
 
     def test_product_detail(self):
         product = models.Product.query.filter_by(name='ps5').first()
