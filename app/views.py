@@ -43,6 +43,7 @@ def index():
     is_manager = False
     results = []
     found = True
+    likes = []
 
     # Search bar db query
     if form.validate_on_submit():
@@ -60,6 +61,12 @@ def index():
         except Exception as e:
             flash(f"Error: {e}")
 
+        for product in products:
+            like = models.Like.query.filter_by(
+                product_id=product.id
+            ).first()
+        likes.append(True) if like else likes.append(False)
+
         if logged:
             customer = models.Customer.query.filter_by(
                 username=current_user.username).first()
@@ -75,7 +82,7 @@ def index():
     return render_template('index.html', form=form, logged=logged,
                            products=products, results=results,
                            is_manager=is_manager, home=home,
-                           found=found)
+                           found=found, likes=likes)
 
 
 @app.route('/login', methods=['GET', 'POST'])
@@ -427,9 +434,12 @@ def vote():
             db.session.commit()
         else:
             # If the like doesn't exist, create it and increment likes
-            num_ids = models.Like.query.count()
-            new_like = models.Like(id=num_ids+1, customer_id=customer.id,
-                                   product_id=product_id)
+            while True:
+                random_id = random.randint(10000, 99999)
+                if not models.Like.query.filter_by(id=random_id).first():
+                    break
+            new_like = models.Like(id=random_id, customer_id=customer.id,
+                                product_id=product_id)
             db.session.add(new_like)
             product.likes += 1
             db.session.commit()
