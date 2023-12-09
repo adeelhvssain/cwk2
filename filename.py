@@ -25,10 +25,10 @@ class OrderProduct(unittest.TestCase):
         db.create_all()
         self.client = app.test_client()
 
-        # hashpass = bcrypt.hashpw('testpassword'.encode('utf-8'), bcrypt.gensalt())
-        # test_user = models.Customer(username='testing6', password=hashpass)
-        # db.session.add(test_user)
-        # db.session.commit()
+        hashpass = bcrypt.hashpw('testpassword'.encode('utf-8'), bcrypt.gensalt())
+        test_user = models.Customer(username='testing6', password=hashpass)
+        db.session.add(test_user)
+        db.session.commit()
 
         response = self.client.post('/login', data=dict(
             username='testing5',
@@ -60,71 +60,71 @@ class OrderProduct(unittest.TestCase):
         ), follow_redirects=True)
         self.assertEqual(response.status_code, 200)
         # Check for content in the response
-        # self.assertIn(b'PlayStation 5 Console', response.data)
-        # self.assertIn(b'The PS5 console unleashes new gaming possibilities', response.data)
-        # self.assertIn(b'Inventory: 0', response.data)
+        self.assertIn(b'PlayStation 5 Console', response.data)
+        self.assertIn(b'The PS5 console unleashes new gaming possibilities', response.data)
+        self.assertIn(b'Inventory: 0', response.data)
 
-    # def test_index_page(self):
-    #     response = self.app.get('/')
-    #     self.assertEqual(response.status_code, 200)
-    #     # Check for content in the response
-    #     # Adjust this assertion based on the actual content when there are no products
-    #     self.assertIn(b'No products in database', response.data)
+    def test_index_page(self):
+        response = self.app.get('/')
+        self.assertEqual(response.status_code, 200)
+        # Check for content in the response
+        # Adjust this assertion based on the actual content when there are no products
+        self.assertIn(b'No products in database', response.data)
 
-    # def test_add_product(self):
+    def test_add_product(self):
         
-    #         # Log in as a manager
-    #     self.app.post('/login', data=dict(
-    #         username='Manager',
-    #         password='password'
-    #     ), follow_redirects=True)
-    #         # Create an instance of the AddProductForm
-    #     form = AddProductForm(data=dict(
-    #         name='Test Product',
-    #         price=19.99,
-    #         description='This is a test product.',
-    #         img_url='error.png',
-    #         quantity=10
-    #     ))
+            # Log in as a manager
+        self.app.post('/login', data=dict(
+            username='Manager',
+            password='password'
+        ), follow_redirects=True)
+            # Create an instance of the AddProductForm
+        form = AddProductForm(data=dict(
+            name='Test Product',
+            price=19.99,
+            description='This is a test product.',
+            img_url='error.png',
+            quantity=10
+        ))
 
-    #     # Submit the form data in the request
-    #     response = self.app.post('/add_product', data=form.data, follow_redirects=True)
+        # Submit the form data in the request
+        response = self.app.post('/add_product', data=form.data, follow_redirects=True)
 
     #     # Check for the expected status code and content
-    #     self.assertEqual(response.status_code, 200)
-    #     self.assertIn(b'Added to DB successfully!', response.data)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'Added to DB successfully!', response.data)
             
-    # def test_login(self):
-    #     response = self.app.post('/login', data=dict(
-    #         username='Manager',
-    #         password='password'
-    #     ), follow_redirects=True)
-    #     # Check for the expected status code and content
-    #     print(response.data)
-    #     self.assertEqual(response.status_code, 200)
-    #     self.assertIn(b'Logged in successfully!', response.data)
+    def test_login(self):
+        response = self.app.post('/login', data=dict(
+            username='Manager',
+            password='password'
+        ), follow_redirects=True)
+        # Check for the expected status code and content
+        print(response.data)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'Logged in successfully!', response.data)
 
-    # def test_product_detail(self):
-    #     # Log in as a manager
-    #     self.app.post('/login', data=dict(
-    #         username='Manager',
-    #         password='password'
-    #     ), follow_redirects=True)
+    def test_product_detail(self):
+        # Log in as a manager
+        self.app.post('/login', data=dict(
+            username='Manager',
+            password='password'
+        ), follow_redirects=True)
 
-    #     # Create a test product
-    #     product = models.Product(name='PlayStation 5 Console', price=389.99, description='The PS5 console unleashes new gaming possibilities...',
-    #                             img_url='ps5.jfif')
-    #     db.session.add(product)
-    #     db.session.commit()
+        # Create a test product
+        product = models.Product(name='PlayStation 5 Console', price=389.99, description='The PS5 console unleashes new gaming possibilities...',
+                                img_url='ps5.jfif')
+        db.session.add(product)
+        db.session.commit()
 
-    #     # Use app context to generate URL
-    #     with app.app_context():
-    #         response = self.app.get(url_for('product_detail', product_id=product.id))
-    #         self.assertEqual(response.status_code, 200)
-    #         # Check for content in the response
-    #         self.assertIn(b'PlayStation 5 Console', response.data)
-    #         self.assertIn(b'The PS5 console unleashes new gaming possibilities', response.data)
-    #         self.assertIn(b'Inventory: 0', response.data)
+        # Use app context to generate URL
+        with app.app_context():
+            response = self.app.get(url_for('product_detail', product_id=product.id))
+            self.assertEqual(response.status_code, 200)
+            # Check for content in the response
+            self.assertIn(b'PlayStation 5 Console', response.data)
+            self.assertIn(b'The PS5 console unleashes new gaming possibilities', response.data)
+            self.assertIn(b'Inventory: 0', response.data)
 
 if __name__ == '__main__':
     app.run(host='localhost', port=3022)

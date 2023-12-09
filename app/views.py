@@ -327,6 +327,7 @@ def customer_orders():
     form = SearchForm()
     logged = is_logged()
     is_manager = False
+    products = []
 
     if logged:
         customer = models.Customer.query.filter_by(
