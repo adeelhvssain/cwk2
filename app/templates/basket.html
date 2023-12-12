@@ -19,9 +19,9 @@
 					<div class="card">
 						<img class="card-img-top" src="{{ url_for('static', filename='images/' + product.img_url) }}" alt="{{ product.name }}" style="height: 200px; object-fit: contain;">
 						<div class="card-body">
-							<h5 class="card-title">{{ product.name }}</h5>
-							<h6 class="card-text">£{{ product.price }}</h6>
-							<h6 class="card-text">Quantity: {{ quantities[loop.index0] }}</h6>
+							<h2 class="card-title">{{ product.name }}</h2>
+							<h3 class="card-text">£{{ product.price }}</h3>
+							<h4 class="card-text">Quantity: {{ quantities[loop.index0] }}</h4>
 						</div>
 						<div class="card-footer">
 							<small class="text-muted"><a href="{{ url_for('remove_item',customer_id=customer_id, product_id=product.id) }}" class="btn btn-block btn-danger">Remove from basket</a></small>
